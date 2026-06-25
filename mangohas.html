@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHA-256 Hash Generator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#0d1117;
+    color:white;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:850px;
+    background:#161b22;
+    padding:30px;
+    border-radius:15px;
+    border:1px solid #30363d;
+    position:relative;
+}
+
+.credit{
+    position:absolute;
+    top:15px;
+    right:20px;
+    color:#58a6ff;
+    font-style:italic;
+    font-size:14px;
+}
+
+h1{
+    text-align:center;
+    color:#58a6ff;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#8b949e;
+    margin-bottom:25px;
+}
+
+textarea{
+    width:100%;
+    height:150px;
+    padding:15px;
+    background:#21262d;
+    color:white;
+    border:none;
+    border-radius:10px;
+    resize:none;
+    margin-bottom:15px;
+}
+
+.stats{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:20px;
+    color:#8b949e;
+}
+
+.buttons{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+button{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.generate{
+    background:#238636;
+    color:white;
+}
+
+.generate:hover{
+    background:#2ea043;
+}
+
+.clear{
+    background:#f85149;
+    color:white;
+}
+
+.copy{
+    background:#1f6feb;
+    color:white;
+}
+
+.output{
+    background:#0d1117;
+    border:1px solid #30363d;
+    border-radius:10px;
+    padding:15px;
+    min-height:120px;
+    word-wrap:break-word;
+    margin-bottom:15px;
+}
+
+.info{
+    text-align:center;
+    color:#8b949e;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="credit">By Om Chandra</div>
+
+    <h1>SHA-256 Hash Generator</h1>
+
+    <p class="subtitle">
+        Generate secure SHA-256 hashes for text and passwords
+    </p>
+
+    <textarea id="inputText"
+        placeholder="Enter text here..."></textarea>
+
+    <div class="stats">
+        <span>Characters:
+            <span id="charCount">0</span>
+        </span>
+
+        <span id="timestamp">
+            Ready
+        </span>
+    </div>
+
+    <div class="buttons">
+
+        <button class="generate"
+            onclick="generateHash()">
+            Generate Hash
+        </button>
+
+        <button class="copy"
+            onclick="copyHash()">
+            Copy Hash
+        </button>
+
+        <button class="clear"
+            onclick="clearAll()">
+            Clear
+        </button>
+
+    </div>
+
+    <div class="output" id="output">
+        Generated hash will appear here...
+    </div>
+
+    <div class="info">
+        SHA-256 produces a fixed 64-character hash value.
+    </div>
+
+</div>
+
+<script>
+
+const input =
+    document.getElementById("inputText");
+
+input.addEventListener("input", () => {
+    document.getElementById("charCount")
+        .innerText = input.value.length;
+});
+
+async function generateHash(){
+
+    const text = input.value;
+
+    if(text.trim() === ""){
+        alert("Please enter some text.");
+        return;
+    }
+
+    const encoder = new TextEncoder();
+
+    const data = encoder.encode(text);
+
+    const hashBuffer =
+        await crypto.subtle.digest(
+            "SHA-256",
+            data
+        );
+
+    const hashArray =
+        Array.from(
+            new Uint8Array(hashBuffer)
+        );
+
+    const hashHex =
+        hashArray
+        .map(b => b.toString(16)
+        .padStart(2,"0"))
+        .join("");
+
+    document.getElementById("output")
+        .innerText = hashHex;
+
+    document.getElementById("timestamp")
+        .innerText =
+        "Generated: " +
+        new Date().toLocaleTimeString();
+}
+
+function copyHash(){
+
+    const hash =
+        document.getElementById("output")
+        .innerText;
+
+    if(hash.includes("appear here")){
+        alert("Generate a hash first.");
+        return;
+    }
+
+    navigator.clipboard.writeText(hash);
+
+    alert("Hash copied!");
+}
+
+function clearAll(){
+
+    input.value = "";
+
+    document.getElementById("output")
+        .innerText =
+        "Generated hash will appear here...";
+
+    document.getElementById("charCount")
+        .innerText = "0";
+
+    document.getElementById("timestamp")
+        .innerText = "Ready";
+}
+
+</script>
+
+</body>
+</html>

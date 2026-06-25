@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cybersecurity Quiz</title>
+
+<style>
+body{
+    background:#0d1117;
+    color:white;
+    font-family:Arial;
+    padding:30px;
+}
+
+.credit{
+    position:absolute;
+    top:15px;
+    right:20px;
+    color:#58a6ff;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+    background:#161b22;
+    padding:25px;
+    border-radius:12px;
+}
+
+button{
+    display:block;
+    width:100%;
+    margin:8px 0;
+    padding:12px;
+    cursor:pointer;
+}
+
+#feedback{
+    margin-top:15px;
+    font-weight:bold;
+}
+
+#explanation{
+    margin-top:10px;
+    color:#8b949e;
+}
+</style>
+</head>
+
+<body>
+
+<div class="credit">By Om Chandra</div>
+
+<div class="container">
+
+<h1>Cybersecurity Awareness Quiz</h1>
+
+<h3 id="question"></h3>
+
+<div id="options"></div>
+
+<div id="feedback"></div>
+<div id="explanation"></div>
+
+<button id="nextBtn"
+onclick="nextQuestion()"
+style="display:none;">
+Next Question
+</button>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+question:"What is phishing?",
+options:[
+"A type of malware",
+"A scam to steal information",
+"A firewall",
+"An antivirus"
+],
+answer:1,
+explanation:
+"Phishing tricks users into revealing passwords, OTPs or sensitive information through fake emails or websites."
+},
+
+{
+question:"Which password is strongest?",
+options:[
+"123456",
+"password",
+"Om123",
+"R@7vK!92x#Lp"
+],
+answer:3,
+explanation:
+"Strong passwords contain uppercase, lowercase, numbers and special characters and are difficult to guess."
+},
+
+{
+question:"What does HTTPS provide?",
+options:[
+"Encryption",
+"Virus Removal",
+"Cloud Storage",
+"Authentication Only"
+],
+answer:0,
+explanation:
+"HTTPS encrypts communication between the browser and website, protecting data from interception."
+},
+
+{
+question:"What is malware?",
+options:[
+"Malicious software",
+"Network cable",
+"Secure password",
+"Email service"
+],
+answer:0,
+explanation:
+"Malware is software designed to damage, disrupt or gain unauthorized access to systems."
+},
+
+{
+question:"Why should software be updated?",
+options:[
+"To change colors",
+"For security patches",
+"To reduce storage",
+"To remove internet"
+],
+answer:1,
+explanation:
+"Updates often fix vulnerabilities that attackers may exploit."
+},
+
+{
+question:"What is 2FA?",
+options:[
+"Two-Factor Authentication",
+"Two File Access",
+"Two Firewalls",
+"Two Fast Accounts"
+],
+answer:0,
+explanation:
+"2FA requires an extra verification step besides a password."
+},
+
+{
+question:"Is public Wi-Fi always safe?",
+options:[
+"Yes",
+"No",
+"Only at airports",
+"Only at schools"
+],
+answer:1,
+explanation:
+"Public Wi-Fi can expose data if used without proper protection."
+},
+
+{
+question:"What is ransomware?",
+options:[
+"Game software",
+"Software that encrypts files for ransom",
+"Browser",
+"VPN"
+],
+answer:1,
+explanation:
+"Ransomware locks files and demands payment for recovery."
+},
+
+{
+question:"What is social engineering?",
+options:[
+"Programming",
+"Manipulating people",
+"Web design",
+"Networking"
+],
+answer:1,
+explanation:
+"Social engineering exploits human trust rather than technical weaknesses."
+},
+
+{
+question:"What is a VPN mainly used for?",
+options:[
+"Password storage",
+"Private encrypted connection",
+"Virus removal",
+"Gaming"
+],
+answer:1,
+explanation:
+"A VPN encrypts internet traffic and improves privacy."
+}
+
+];
+
+let current = 0;
+let score = 0;
+
+function loadQuestion(){
+
+document.getElementById("feedback").innerHTML="";
+document.getElementById("explanation").innerHTML="";
+document.getElementById("nextBtn").style.display="none";
+
+let q = questions[current];
+
+document.getElementById("question").innerHTML =
+`Q${current+1}. ${q.question}`;
+
+let html="";
+
+q.options.forEach((option,index)=>{
+
+html += `
+<button onclick="checkAnswer(${index})">
+${option}
+</button>
+`;
+
+});
+
+document.getElementById("options").innerHTML=html;
+
+}
+
+function checkAnswer(choice){
+
+let q = questions[current];
+
+if(choice===q.answer){
+
+score++;
+
+document.getElementById("feedback").innerHTML =
+"✅ Correct";
+
+}else{
+
+document.getElementById("feedback").innerHTML =
+"❌ Incorrect";
+}
+
+document.getElementById("explanation").innerHTML =
+"Explanation: " + q.explanation;
+
+document.getElementById("nextBtn").style.display =
+"block";
+
+}
+
+function nextQuestion(){
+
+current++;
+
+if(current<questions.length){
+
+loadQuestion();
+
+}else{
+
+document.querySelector(".container").innerHTML =
+
+`<h1>Quiz Complete!</h1>
+
+<h2>Your Score: ${score}/${questions.length}</h2>
+
+<p>
+Great job learning cybersecurity basics!
+</p>
+
+<p style="margin-top:20px;">
+Created by Om Chandra
+</p>`;
+}
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>

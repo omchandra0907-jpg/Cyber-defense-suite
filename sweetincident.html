@@ -1,0 +1,220 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security Incident Reporting Dashboard</title>
+
+<style>
+body{
+    font-family:Segoe UI,sans-serif;
+    background:#0f172a;
+    color:white;
+    margin:0;
+}
+
+header{
+    position:relative;
+    background:#020617;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 0 15px rgba(56,189,248,0.3);
+}
+
+.author{
+    position:absolute;
+    top:15px;
+    right:20px;
+    font-style:italic;
+    color:#38bdf8;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.container{
+    width:90%;
+    max-width:1000px;
+    margin:auto;
+    padding:20px;
+}
+
+.card{
+    background:#1e293b;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:20px;
+    box-shadow:0 0 10px rgba(56,189,248,0.1);
+}
+
+h2{
+    color:#38bdf8;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:10px;
+    margin-top:8px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:8px;
+    background:#334155;
+    color:white;
+}
+
+textarea{
+    min-height:100px;
+}
+
+button{
+    background:#38bdf8;
+    color:black;
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    transform:scale(1.03);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    border:1px solid #334155;
+    padding:10px;
+    text-align:left;
+}
+
+th{
+    background:#0f172a;
+    color:#38bdf8;
+}
+
+tr:nth-child(even){
+    background:#243447;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    background:#020617;
+    margin-top:20px;
+    color:#94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="author">By Mr.Sweet</div>
+    <h1>🛡 Security Incident Reporting Dashboard</h1>
+    <p>Track and Manage Cybersecurity Incidents</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+    <h2>📋 Report Incident</h2>
+
+    <input type="text" id="reporter" placeholder="Reporter Name">
+
+    <select id="type">
+        <option>Phishing</option>
+        <option>Malware</option>
+        <option>Unauthorized Access</option>
+        <option>Data Breach</option>
+        <option>Ransomware</option>
+        <option>Other</option>
+    </select>
+
+    <select id="severity">
+        <option>Low</option>
+        <option>Medium</option>
+        <option>High</option>
+        <option>Critical</option>
+    </select>
+
+    <textarea id="description"
+    placeholder="Describe the incident..."></textarea>
+
+    <button onclick="addIncident()">
+        Submit Incident
+    </button>
+</div>
+
+<div class="card">
+    <h2>📊 Incident Dashboard</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Reporter</th>
+                <th>Type</th>
+                <th>Severity</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+
+        <tbody id="incidentTable">
+        </tbody>
+    </table>
+</div>
+
+</div>
+
+<footer>
+    Security Incident Reporting Dashboard © 2026
+</footer>
+
+<script>
+
+let incidentCount = 1001;
+
+function addIncident(){
+
+    let reporter =
+    document.getElementById("reporter").value;
+
+    let type =
+    document.getElementById("type").value;
+
+    let severity =
+    document.getElementById("severity").value;
+
+    let description =
+    document.getElementById("description").value;
+
+    if(reporter.trim()==="" ||
+       description.trim()===""){
+        alert("Please fill all fields.");
+        return;
+    }
+
+    let table =
+    document.getElementById("incidentTable");
+
+    let row = table.insertRow();
+
+    row.innerHTML = `
+    <td>INC-${incidentCount++}</td>
+    <td>${reporter}</td>
+    <td>${type}</td>
+    <td>${severity}</td>
+    <td>${description}</td>
+    `;
+
+    document.getElementById("reporter").value="";
+    document.getElementById("description").value="";
+}
+
+</script>
+
+</body>
+</html>

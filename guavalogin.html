@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Login Attempt Monitor</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#0d1117;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    width:850px;
+    background:#161b22;
+    padding:30px;
+    border-radius:15px;
+    border:1px solid #30363d;
+    position:relative;
+}
+
+.credit{
+    position:absolute;
+    top:15px;
+    right:20px;
+    color:#58a6ff;
+    font-style:italic;
+    font-size:14px;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+    color:#58a6ff;
+}
+
+.subtitle{
+    text-align:center;
+    color:#8b949e;
+    margin-bottom:25px;
+}
+
+.login-box{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+input{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#21262d;
+    color:white;
+}
+
+button{
+    padding:12px 18px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.login-btn{
+    background:#238636;
+    color:white;
+}
+
+.login-btn:hover{
+    background:#2ea043;
+}
+
+.show-btn{
+    background:#30363d;
+    color:white;
+}
+
+.dashboard{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin:20px 0;
+}
+
+.card{
+    background:#21262d;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.card h2{
+    color:#58a6ff;
+}
+
+.threat-box{
+    text-align:center;
+    background:#21262d;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+.logs{
+    height:260px;
+    overflow-y:auto;
+    background:#0d1117;
+    border:1px solid #30363d;
+    border-radius:10px;
+    padding:15px;
+    margin-bottom:15px;
+}
+
+.success{
+    color:#3fb950;
+}
+
+.fail{
+    color:#f85149;
+}
+
+.alert{
+    color:#ff7b72;
+    font-weight:bold;
+}
+
+.export-btn{
+    background:#1f6feb;
+    color:white;
+    width:100%;
+}
+
+.export-btn:hover{
+    background:#388bfd;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="credit">By Om Chandra</div>
+
+    <h1>Cyber Login Attempt Monitor</h1>
+
+    <p class="subtitle">
+        Monitor login attempts and detect suspicious activity
+    </p>
+
+    <div class="login-box">
+        <input type="text" id="username" placeholder="Username">
+
+        <input type="password" id="password" placeholder="Password">
+
+        <button class="show-btn" onclick="togglePassword()">
+            Show
+        </button>
+
+        <button id="loginBtn"
+                class="login-btn"
+                onclick="login()">
+            Login
+        </button>
+    </div>
+
+    <div class="dashboard">
+
+        <div class="card">
+            <h2 id="attempts">0</h2>
+            <p>Total Attempts</p>
+        </div>
+
+        <div class="card">
+            <h2 id="failed">0</h2>
+            <p>Failed Attempts</p>
+        </div>
+
+        <div class="card">
+            <h2 id="success">0</h2>
+            <p>Successful Logins</p>
+        </div>
+
+    </div>
+
+    <div class="threat-box">
+        Threat Level:
+        <strong id="threat">LOW</strong>
+    </div>
+
+    <div class="logs" id="logs">
+        System started...
+    </div>
+
+    <button class="export-btn"
+            onclick="exportLogs()">
+        Export Logs
+    </button>
+
+</div>
+
+<script>
+
+let totalAttempts = 0;
+let failedAttempts = 0;
+let successfulLogins = 0;
+
+const validUser = "admin";
+const validPass = "123456";
+
+function login(){
+
+    const username =
+        document.getElementById("username").value;
+
+    const password =
+        document.getElementById("password").value;
+
+    const logs =
+        document.getElementById("logs");
+
+    const threat =
+        document.getElementById("threat");
+
+    const loginBtn =
+        document.getElementById("loginBtn");
+
+    totalAttempts++;
+
+    let time =
+        new Date().toLocaleString();
+
+    let browser =
+        navigator.userAgent;
+
+    if(username === validUser &&
+       password === validPass){
+
+        successfulLogins++;
+
+        logs.innerHTML += `
+        <p class="success">
+        ✅ SUCCESS | ${time}
+        </p>`;
+
+    }
+    else{
+
+        failedAttempts++;
+
+        logs.innerHTML += `
+        <p class="fail">
+        ❌ FAILED LOGIN | ${time}
+        </p>`;
+
+        logs.innerHTML += `
+        <p>
+        Browser: ${browser.substring(0,60)}...
+        </p>`;
+
+        if(failedAttempts == 2){
+            threat.innerText = "MEDIUM";
+            threat.style.color = "orange";
+        }
+
+        if(failedAttempts >= 3){
+
+            threat.innerText = "HIGH";
+            threat.style.color = "red";
+
+            logs.innerHTML += `
+            <p class="alert">
+            ⚠ Possible Brute Force Attack Detected
+            </p>`;
+
+            logs.innerHTML += `
+            <p class="alert">
+            🔒 Account Locked
+            </p>`;
+
+            loginBtn.disabled = true;
+        }
+    }
+
+    document.getElementById("attempts")
+        .innerText = totalAttempts;
+
+    document.getElementById("failed")
+        .innerText = failedAttempts;
+
+    document.getElementById("success")
+        .innerText = successfulLogins;
+
+    logs.scrollTop = logs.scrollHeight;
+}
+
+function togglePassword(){
+
+    const pass =
+        document.getElementById("password");
+
+    if(pass.type === "password"){
+        pass.type = "text";
+    }else{
+        pass.type = "password";
+    }
+}
+
+function exportLogs(){
+
+    let text =
+        document.getElementById("logs").innerText;
+
+    let blob =
+        new Blob([text],
+        {type:"text/plain"});
+
+    let link =
+        document.createElement("a");
+
+    link.href =
+        URL.createObjectURL(blob);
+
+    link.download =
+        "security_logs.txt";
+
+    link.click();
+}
+
+</script>
+
+</body>
+</html>

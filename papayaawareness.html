@@ -1,0 +1,377 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cybersecurity Awareness Portal</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f172a,#1e293b);
+color:white;
+line-height:1.6;
+}
+
+header{
+    position: relative;
+padding:30px;
+text-align:center;
+background:#020617;
+box-shadow:0 0 20px rgba(0,255,255,0.2);
+}
+.name{
+position: absolute;
+top: 15px;
+right: 20px;
+font-size: 16px;
+font-weight: bold;
+color: #38bdf8;
+}
+header h1{
+color:#38bdf8;
+}
+
+.container{
+width:90%;
+max-width:1000px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:#1e293b;
+padding:20px;
+margin:20px 0;
+border-radius:15px;
+box-shadow:0 0 15px rgba(0,255,255,0.1);
+}
+
+h2{
+color:#38bdf8;
+margin-bottom:15px;
+}
+
+input, textarea{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:8px;
+font-size:16px;
+}
+
+button{
+margin-top:10px;
+padding:12px 20px;
+background:#38bdf8;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:hover{
+background:#0ea5e9;
+}
+
+#strengthBar{
+height:12px;
+width:0%;
+background:red;
+margin-top:10px;
+border-radius:10px;
+transition:0.3s;
+}
+
+.quiz-option{
+display:block;
+margin:10px 0;
+width:100%;
+text-align:left;
+}
+
+footer{
+text-align:center;
+padding:20px;
+background:#020617;
+margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="name"> By OM Chandra
+    </div>
+<h1>🛡 Cybersecurity Awareness Portal</h1>
+<p>Learn Cyber Safety, Detect Threats & Test Your Knowledge</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>📖 About Cybersecurity</h2>
+<p>
+Cybersecurity is the practice of protecting computers,
+networks and personal information from cyber attacks.
+Strong passwords, awareness of phishing attacks and
+safe browsing habits help keep users secure online.
+</p>
+</div>
+
+<div class="card">
+<h2>🔐 Password Strength Checker</h2>
+
+<input type="password" id="password"
+placeholder="Enter Password">
+
+<div id="strengthBar"></div>
+
+<p id="strengthText">Strength: None</p>
+</div>
+
+<div class="card">
+<h2>🎣 Phishing Email Detector</h2>
+
+<textarea id="emailText"
+rows="6"
+placeholder="Paste suspicious email here..."></textarea>
+
+<button onclick="detectPhishing()">
+Analyze Email
+</button>
+
+<p id="phishingResult"></p>
+</div>
+
+<div class="card">
+<h2>🧠 Cybersecurity Quiz</h2>
+
+<p id="question"></p>
+
+<div id="options"></div>
+
+<p id="score"></p>
+</div>
+
+</div>
+
+<footer>
+Cybersecurity Awareness Portal © 2026
+</footer>
+
+<script>
+
+// PASSWORD CHECKER
+
+const passwordInput =
+document.getElementById("password");
+
+passwordInput.addEventListener("input",()=>{
+
+let pass=passwordInput.value;
+let score=0;
+
+if(pass.length>=8) score++;
+if(/[A-Z]/.test(pass)) score++;
+if(/[0-9]/.test(pass)) score++;
+if(/[^A-Za-z0-9]/.test(pass)) score++;
+
+let bar=document.getElementById("strengthBar");
+let text=document.getElementById("strengthText");
+
+if(score===0){
+bar.style.width="0%";
+text.innerHTML="Strength: None";
+}
+else if(score===1){
+bar.style.width="25%";
+bar.style.background="red";
+text.innerHTML="Strength: Weak";
+}
+else if(score===2){
+bar.style.width="50%";
+bar.style.background="orange";
+text.innerHTML="Strength: Medium";
+}
+else if(score===3){
+bar.style.width="75%";
+bar.style.background="gold";
+text.innerHTML="Strength: Good";
+}
+else{
+bar.style.width="100%";
+bar.style.background="limegreen";
+text.innerHTML="Strength: Strong";
+}
+
+});
+
+// PHISHING DETECTOR
+
+function detectPhishing(){
+
+let email=
+document.getElementById("emailText")
+.value.toLowerCase();
+
+let suspiciousWords=[
+"urgent",
+"click here",
+"verify account",
+"bank",
+"password",
+"otp",
+"winner",
+"prize",
+"reset"
+];
+
+let found=false;
+
+for(let word of suspiciousWords){
+
+if(email.includes(word)){
+found=true;
+break;
+}
+
+}
+
+let result=
+document.getElementById("phishingResult");
+
+if(found){
+result.innerHTML=
+"⚠ Warning: Possible Phishing Email Detected!";
+result.style.color="red";
+}
+else{
+result.innerHTML=
+"✅ No obvious phishing signs detected.";
+result.style.color="lightgreen";
+}
+
+}
+
+// QUIZ
+
+const quiz=[
+{
+q:"What is phishing?",
+o:[
+"A cyber attack using fake messages",
+"A hardware device",
+"A programming language",
+"A browser"
+],
+a:0
+},
+{
+q:"Should you share your OTP?",
+o:["Yes","Only with friends","No","Sometimes"],
+a:2
+},
+{
+q:"What makes a password strong?",
+o:[
+"Only numbers",
+"Short password",
+"Mix of letters, numbers and symbols",
+"Your name"
+],
+a:2
+},
+{
+q:"What does 2FA mean?",
+o:[
+"Two-Factor Authentication",
+"Two File Access",
+"Fast Login",
+"Firewall"
+],
+a:0
+},
+{
+q:"What should you do with suspicious links?",
+o:[
+"Click immediately",
+"Ignore or verify source",
+"Share with everyone",
+"Download files"
+],
+a:1
+}
+];
+
+let current=0;
+let score=0;
+
+function loadQuestion(){
+
+document.getElementById("question")
+.innerHTML=
+`Question ${current+1}: ${quiz[current].q}`;
+
+let optionsDiv=
+document.getElementById("options");
+
+optionsDiv.innerHTML="";
+
+quiz[current].o.forEach((option,index)=>{
+
+let btn=
+document.createElement("button");
+
+btn.className="quiz-option";
+btn.innerHTML=option;
+
+btn.onclick=()=>checkAnswer(index);
+
+optionsDiv.appendChild(btn);
+
+});
+
+}
+
+function checkAnswer(selected){
+
+if(selected===quiz[current].a){
+score++;
+}
+
+current++;
+
+if(current<quiz.length){
+loadQuestion();
+}
+else{
+
+document.getElementById("question")
+.innerHTML="🎉 Quiz Completed!";
+
+document.getElementById("options")
+.innerHTML="";
+
+document.getElementById("score")
+.innerHTML=
+`Your Score: ${score}/${quiz.length}`;
+
+}
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
